@@ -60,20 +60,36 @@ def detect_image(file_path, model, num_classes, exp_folder, mix_type=True):
     image_data = np.expand_dims(np.transpose(preprocess_input(np.array(image_data, np.float32)), (2, 0, 1)), 0)
 
     # 生成颜色映射
-    random.seed(42) # 固定随机种子，保证每次跑颜色一样
+    # random.seed(42) # 固定随机种子，保证每次跑颜色一样
 
-    # 强制背景(索引0)为黑色
-    colors = [(0, 0, 0)] 
+    # # 强制背景(索引0)为黑色
+    # colors = [(0, 0, 0)] 
     
-    # 为剩下的类别生成随机鲜艳的颜色
-    for i in range(num_classes - 1):
-        # 使用黄金分割比来生成差异最大的色相，避免相邻ID颜色相近
-        hue = (i * 0.618033988749895) % 1.0 
-        sat = 0.7 + random.random() * 0.3  # 饱和度 0.7-1.0
-        val = 0.7 + random.random() * 0.3  # 亮度 0.7-1.0
+    # # 为剩下的类别生成随机鲜艳的颜色
+    # for i in range(num_classes - 1):
+    #     # 使用黄金分割比来生成差异最大的色相，避免相邻ID颜色相近
+    #     hue = (i * 0.618033988749895) % 1.0 
+    #     sat = 0.7 + random.random() * 0.3  # 饱和度 0.7-1.0
+    #     val = 0.7 + random.random() * 0.3  # 亮度 0.7-1.0
         
-        r, g, b = colorsys.hsv_to_rgb(hue, sat, val)
-        colors.append((int(r * 255), int(g * 255), int(b * 255)))
+    #     r, g, b = colorsys.hsv_to_rgb(hue, sat, val)
+    #     colors.append((int(r * 255), int(g * 255), int(b * 255)))
+    # ---------------------------------------------------
+    # 二分类固定颜色
+
+    if num_classes <= 2:
+        # 背景黑色，目标(食物)显示为红色 (R, G, B)
+        colors = [(0, 0, 0), (128, 0, 0)] 
+    # else:
+    #     # 多分类保持原来的随机颜色逻辑
+    #     random.seed(42)
+    #     colors = [(0, 0, 0)]
+    #     for i in range(num_classes - 1):
+    #         hue = (i * 0.618033988749895) % 1.0
+    #         sat = 0.7 + random.random() * 0.3
+    #         val = 0.7 + random.random() * 0.3
+    #         r, g, b = colorsys.hsv_to_rgb(hue, sat, val)
+    #         colors.append((int(r * 255), int(g * 255), int(b * 255)))
 
     with torch.no_grad():
         # 将图像数据转换为 PyTorch 张量
@@ -159,12 +175,12 @@ def parse_args():
     parser = argparse.ArgumentParser(description="pytorch unet predict")
 
     # 添加数据路径参数
-    parser.add_argument("--data_path", default="/home/u241003661121/U-Net/FoodSeg103/VOC2012/JPEGImages/00000208.jpg",
+    parser.add_argument("--data_path", default="/home/u241003661121/U-Net/shell/fe348ceed1e35543bafe8c4fa204db21.jpg",
                         help="data root")
     # 添加模型权重路径参数
-    parser.add_argument("--weights", default="run/train/exp69/weights/best_model_104.pth")
+    parser.add_argument("--weights", default="/home/u241003661121/U-Net/run/train/exp72/weights/best_model_1.pth")
     # 添加类别数量参数，默认为 3
-    parser.add_argument("--num-classes", default=104, type=int)
+    parser.add_argument("--num-classes", default=1, type=int)
 
     # 添加是否保存并排显示图像的参数，默认为 False
     parser.add_argument("--mix_type", default=True, action='store_true',

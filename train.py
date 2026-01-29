@@ -236,7 +236,7 @@ def train_one_epoch(model, optimizer, data_loader, device, dice_loss, focal_loss
         imgs, pngs, labels = batch
         imgs = imgs.to(device)
         pngs = pngs.to(device).long()
-        
+        pngs[pngs > 0] = 1
         optimizer.zero_grad()
 
         # 【Innovation Point】前向传播：同时获取 主输出 和 辅助输出
@@ -327,10 +327,10 @@ def parse_args():
     parser.add_argument("--weights", default="/home/u241003661121/U-Net/run/train/exp68/weights/best_model_104.pth",
                         help="Path to the directory containing model weights")
     parser.add_argument("--data-path", default="/home/u241003661121/U-Net/FoodSeg103", help="VOCdevkit root")
-    parser.add_argument("--num-classes", default=104, type=int)
+    parser.add_argument("--num-classes", default=1, type=int)
     parser.add_argument("--device", default="cuda", help="training device")
     parser.add_argument("--batch-size", default=32, type=int)
-    parser.add_argument("--epochs", default=10, type=int, metavar="N", help="number of total epochs to train")
+    parser.add_argument("--epochs", default=1, type=int, metavar="N", help="number of total epochs to train")
     parser.add_argument("--workers", default=0, type=int, metavar="N",
                         help="number of data loading workers (default: 0, meaning data loading runs in main process)")
     parser.add_argument('--lr', default=0.00001, type=float, help='initial learning rate')
