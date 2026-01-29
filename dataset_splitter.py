@@ -53,4 +53,4 @@ with open(os.path.join(image_sets_dir, 'train.txt'), 'w') as f_train, \
         file_name = os.path.splitext(os.path.basename(mask_file))[0]
         f_test.write(f'{file_name}\n')
 
-    print("[✓] train.txt, val.txt 和 test.txt 已生成")
+    print("[✓] train.txt, val.txt 和 test.txt 2已生成")
