@@ -80,7 +80,7 @@ class Unet(nn.Module):
         if self.up_conv is not None:
             up1 = self.up_conv(up1)
         final = self.final(up1)
-        # 训练时返回两个值，匹配 train.py 的解包需求
+        # 训练时返回两个值
         if self.training:
             return final, aux_out
         else:

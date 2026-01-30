@@ -123,26 +123,16 @@ def detect_image(file_path, model, num_classes, exp_folder, mix_type=True):
         # 将混合后的图像转换回 PIL 图像
         image = Image.fromarray(blended_img)
     else:
-        image = Image.fromarray(np.uint8(seg_img))
-        
-        
-
+        image = Image.fromarray(np.uint8(seg_img))      
+# 统计分析，但是最好要做到把盘子和食物做对比，目前没做到
     total_pixels = pr.size
     food_pixels = np.sum(pr == 1) 
     food_ratio = (food_pixels / total_pixels) * 100
-
     print(f"--- 统计分析: {os.path.basename(file_path)} ---")
     print(f"总像素点: {total_pixels}")
     print(f"食物像素点: {food_pixels}")
-    print(f"食物占比: {food_ratio:.2f}%")
-        # ---------------------------
-        
+    print(f"食物占比: {food_ratio:.2f}%")     
     unique_classes = np.unique(pr)
-
-
-
-
-
     # 保存结果
     img_name = os.path.basename(file_path)
     mask_filename = os.path.splitext(img_name)[0] + "_mask.png"

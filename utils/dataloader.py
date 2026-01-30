@@ -36,12 +36,14 @@ class UnetDataset(Dataset):
         
         # 4. 处理标签 (关键修改：保持为索引，不要转One-Hot)
         png = np.array(png)
-        
+        # 二分类转换逻辑
+        mask_food = (png > 0) & (png != 255)
+        png[mask_food] = 1
         # 将大于 num_classes 的值（通常是255作为忽略区域）设为 num_classes
         png[png >= self.num_classes] = self.num_classes
 
         # -------------------------------------------------------
-        # 【重点】这里不再生成 seg_labels (One-Hot)，直接返回 png
+        # 这里不再生成 seg_labels (One-Hot)，直接返回 png
         # -------------------------------------------------------
         return jpg, png, png
 
